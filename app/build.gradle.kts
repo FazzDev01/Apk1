@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.zipuploader"
+    namespace = "com.example.nextgit"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.zipuploader"
+        applicationId = "com.example.nextgit"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple">#5B3CF5</color>
+    <color name="purple_dark">#3E24C9</color>
+    <color name="ink">#141414</color>
+    <color name="white">#FFFFFF</color>
+    <color name="lavender">#EEEAFF</color>
+    <color name="grid">#DDD6FF</color>
+    <color name="soft">#F5F2FF</color>
+    <color name="chip">#E4DDFF</color>
+    <color name="yellow">#FFD93D</color>
+    <color name="note">#FFF4C7</color>
+    <color name="hint">#8A8699</color>
+    <color name="disabled_face">#D9D5EC</color>
+    <color name="disabled_shadow">#B5B1C8</color>
+    <color name="disabled_stroke">#8A8699</color>
+</resources>

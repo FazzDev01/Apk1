@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ZipUploader" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.NextGit" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/purple</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/lavender</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:navigationBarColor">@color/lavender</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>

@@ -1,7 +1,11 @@
-package com.example.zipuploader
+package com.example.nextgit
 
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.provider.OpenableColumns
 import android.util.Base64
 import android.view.View
@@ -11,7 +15,6 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.button.MaterialButton
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
@@ -26,13 +29,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var etToken: EditText
     private lateinit var etMessage: EditText
     private lateinit var cbStrip: CheckBox
-    private lateinit var btnPick: MaterialButton
-    private lateinit var btnUpload: MaterialButton
+    private lateinit var btnPick: View
+    private lateinit var btnUpload: View
+    private lateinit var btnOpen: View
+    private lateinit var tvUploadLabel: TextView
     private lateinit var tvZip: TextView
     private lateinit var tvLog: TextView
     private lateinit var progress: ProgressBar
 
     private var zipUri: Uri? = null
+    private var lastRepo: String = ""
+    private val noteText = "Token disimpan di HP ini saja. Pakai token khusus dan hanya untuk repo milikmu."
 
     private val pickZip =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -54,9 +61,23 @@ class MainActivity : AppCompatActivity() {
         cbStrip = findViewById(R.id.cbStrip)
         btnPick = findViewById(R.id.btnPick)
         btnUpload = findViewById(R.id.btnUpload)
+        btnOpen = findViewById(R.id.btnOpen)
+        tvUploadLabel = findViewById(R.id.tvUploadLabel)
         tvZip = findViewById(R.id.tvZip)
         tvLog = findViewById(R.id.tvLog)
         progress = findViewById(R.id.progress)
+
+        // Judul: "Next" hitam, "Git" ungu
+        val title = SpannableString("NextGit")
+        title.setSpan(ForegroundColorSpan(0xFF5B3CF5.toInt()), 4, 7, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE)
+        findViewById<TextView>(R.id.tvTitle).text = title
+
+        btnUpload.isEnabled = false
+        btnOpen.setOnClickListener {
+            if (lastRepo.isNotEmpty()) {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/$lastRepo")))
+            }
+        }
 
         val prefs = getSharedPreferences("p", MODE_PRIVATE)
         etRepo.setText(prefs.getString("repo", ""))
@@ -76,6 +97,8 @@ class MainActivity : AppCompatActivity() {
             }
             prefs.edit().putString("repo", repo).putString("branch", branch).putString("token", token).apply()
             tvLog.text = ""
+            lastRepo = repo
+            btnOpen.visibility = View.GONE
             setBusy(true)
             thread {
                 try {
@@ -174,6 +197,7 @@ class MainActivity : AppCompatActivity() {
         if (u.first != 200) throw Exception("Gagal update branch (${u.first}): ${short(u.second)}")
 
         updateProgress(100)
+        runOnUiThread { btnOpen.visibility = View.VISIBLE }
         log("SELESAI. ${files.size} file masuk ke https://github.com/$repo (branch $branch).\nCek tab Actions untuk build.")
     }
 
@@ -254,7 +278,7 @@ class MainActivity : AppCompatActivity() {
         runOnUiThread {
             btnUpload.isEnabled = !busy && zipUri != null
             btnPick.isEnabled = !busy
-            progress.visibility = if (busy) View.VISIBLE else View.GONE
+            tvUploadLabel.text = if (busy) "Mengupload…" else "Upload ke GitHub"
             if (busy) progress.progress = 0
         }
     }

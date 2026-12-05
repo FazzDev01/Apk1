@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZipUploader"
+rootProject.name = "NextGit"
 include(":app")

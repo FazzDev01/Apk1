@@ -1,100 +1,452 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.example.nextgit.GridFrame xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/lavender">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.example.nextgit.StripeFrame
+            android:layout_width="match_parent"
+            android:layout_height="92dp"
+            android:background="@color/white">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_logo"
+                    android:importantForAccessibility="no"
+                    android:paddingLeft="6dp"
+                    android:paddingTop="6dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/logo_glyph" />
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:fontFamily="sans-serif-black"
+                    android:shadowColor="@color/yellow"
+                    android:shadowDx="5"
+                    android:shadowDy="5"
+                    android:shadowRadius="0.01"
+                    android:text="NextGit"
+                    android:textColor="@color/ink"
+                    android:textSize="36sp" />
+            </LinearLayout>
+        </com.example.nextgit.StripeFrame>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="20dp"
+                android:paddingTop="22dp"
+                android:paddingRight="20dp"
+                android:paddingBottom="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_card"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingLeft="18dp"
+        android:paddingTop="18dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="24dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_badge"
+                android:importantForAccessibility="no"
+                android:paddingLeft="10dp"
+                android:paddingTop="10dp"
+                android:paddingRight="14dp"
+                android:paddingBottom="14dp"
+                android:src="@drawable/ic_folder" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="Tujuan GitHub"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Isi repo dan token"
+                    android:textColor="@color/hint"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Repo"
+            android:textColor="@color/ink"
+            android:textSize="13sp" />
 
         <EditText
             android:id="@+id/etRepo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="Repo (contoh: FazzDev01/Apk1)"
+            android:background="@drawable/bg_input"
+            android:fontFamily="sans-serif-medium"
+            android:hint="pemilik/nama-repo"
             android:importantForAutofill="no"
-            android:inputType="textUri" />
+            android:inputType="textUri"
+            android:minHeight="52dp"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/hint"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Branch"
+            android:textColor="@color/ink"
+            android:textSize="13sp" />
 
         <EditText
             android:id="@+id/etBranch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Branch"
+            android:background="@drawable/bg_input"
+            android:fontFamily="sans-serif-medium"
+            android:hint="main"
             android:importantForAutofill="no"
             android:inputType="text"
-            android:text="main" />
+            android:minHeight="52dp"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp"
+            android:text="main"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/hint"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Token"
+            android:textColor="@color/ink"
+            android:textSize="13sp" />
 
         <EditText
             android:id="@+id/etToken"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Token GitHub (ghp_...)"
+            android:background="@drawable/bg_input"
+            android:fontFamily="sans-serif-medium"
+            android:hint="ghp_xxxxxxxx"
             android:importantForAutofill="no"
-            android:inputType="textPassword" />
+            android:inputType="textPassword"
+            android:minHeight="52dp"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/hint"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="sans-serif-black"
+            android:text="Pesan commit"
+            android:textColor="@color/ink"
+            android:textSize="13sp" />
 
         <EditText
             android:id="@+id/etMessage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Pesan commit"
+            android:background="@drawable/bg_input"
+            android:fontFamily="sans-serif-medium"
+            android:hint="Upload dari HP"
             android:importantForAutofill="no"
             android:inputType="text"
-            android:text="Upload dari HP" />
+            android:minHeight="52dp"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="16dp"
+            android:text="Upload dari HP"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/hint"
+            android:textSize="15sp" />
+    </LinearLayout>
 
-        <CheckBox
-            android:id="@+id/cbStrip"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingTop="18dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="Buang folder terluar di dalam zip" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_badge"
+                android:importantForAccessibility="no"
+                android:paddingLeft="10dp"
+                android:paddingTop="10dp"
+                android:paddingRight="14dp"
+                android:paddingBottom="14dp"
+                android:src="@drawable/ic_file" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="File ZIP"
+                    android:textColor="@color/ink"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pilih file, lalu upload"
+                    android:textColor="@color/hint"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/btnPick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Pilih file ZIP" />
+            android:layout_marginTop="16dp"
+            android:background="@drawable/btn_yellow"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="22dp"
+            android:paddingBottom="18dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_file"
+                android:tint="@color/text_btn" />
+
+            <TextView
+                android:id="@+id/tvPickLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans-serif-black"
+                android:text="Pilih file ZIP"
+                android:textColor="@color/text_btn"
+                android:textSize="17sp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvZip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Belum ada ZIP dipilih" />
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_chip"
+            android:fontFamily="sans-serif-medium"
+            android:paddingLeft="16dp"
+            android:paddingTop="10dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="10dp"
+            android:text="Belum ada ZIP dipilih"
+            android:textColor="@color/ink"
+            android:textSize="14sp" />
 
-        <com.google.android.material.button.MaterialButton
+        <CheckBox
+            android:id="@+id/cbStrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:checked="true"
+            android:fontFamily="sans-serif-medium"
+            android:text="Buang folder terluar di dalam ZIP"
+            android:textColor="@color/ink"
+            android:textSize="14sp" />
+
+        <LinearLayout
             android:id="@+id/btnUpload"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:enabled="false"
-            android:text="Upload ke GitHub" />
+            android:background="@drawable/btn_purple"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="22dp"
+            android:paddingBottom="18dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_upload"
+                android:tint="@color/text_btn_light" />
+
+            <TextView
+                android:id="@+id/tvUploadLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans-serif-black"
+                android:text="Upload ke GitHub"
+                android:textColor="@color/text_btn_light"
+                android:textSize="17sp" />
+        </LinearLayout>
 
         <ProgressBar
             android:id="@+id/progress"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_height="26dp"
+            android:layout_marginTop="20dp"
             android:max="100"
-            android:visibility="gone" />
+            android:progress="0"
+            android:progressDrawable="@drawable/progress_bubble" />
 
-        <TextView
-            android:id="@+id/tvLog"
+        <LinearLayout
+            android:id="@+id/btnOpen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textIsSelectable="true" />
+            android:layout_marginTop="18dp"
+            android:background="@drawable/btn_white"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="12dp"
+            android:paddingRight="22dp"
+            android:paddingBottom="18dp"
+        android:visibility="gone">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_open"
+                android:tint="@color/text_btn" />
+
+            <TextView
+                android:id="@+id/tvOpenLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans-serif-black"
+                android:text="Buka repo di browser"
+                android:textColor="@color/text_btn"
+                android:textSize="17sp" />
+        </LinearLayout>
     </LinearLayout>
-</ScrollView>
+
+    <TextView
+        android:id="@+id/tvLog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_note"
+        android:fontFamily="sans-serif-medium"
+        android:paddingLeft="18dp"
+        android:paddingTop="16dp"
+        android:paddingRight="22dp"
+        android:paddingBottom="20dp"
+        android:text="Token disimpan di HP ini saja. Pakai token khusus dan hanya untuk repo milikmu."
+        android:textColor="#6B4E00"
+        android:textIsSelectable="true"
+        android:textSize="14sp" />
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+</com.example.nextgit.GridFrame>
