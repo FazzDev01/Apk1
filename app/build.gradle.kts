@@ -4,20 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.videostabilizer"
+    namespace = "com.example.zipuploader"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.videostabilizer"
-        minSdk = 29
+        applicationId = "com.example.zipuploader"
+        minSdk = 24
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
-
-        // Hanya arm64 supaya APK tidak membengkak (hampir semua HP modern).
-        ndk {
-            abiFilters += listOf("arm64-v8a")
-        }
     }
 
     buildTypes {
@@ -40,8 +35,4 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
-
-    // FFmpeg untuk Android (fork ffmpeg-kit yang masih ada di Maven Central)
-    implementation("com.moizhassan.ffmpeg:ffmpeg-kit-16kb:6.1.1")
-    implementation("com.arthenica:smart-exception-java:0.2.1")
 }

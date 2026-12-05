@@ -17,49 +17,69 @@
             android:textSize="26sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvFile"
+        <EditText
+            android:id="@+id/etRepo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/no_video" />
+            android:layout_marginTop="12dp"
+            android:hint="Repo (contoh: FazzDev01/Apk1)"
+            android:importantForAutofill="no"
+            android:inputType="textUri" />
+
+        <EditText
+            android:id="@+id/etBranch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Branch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:text="main" />
+
+        <EditText
+            android:id="@+id/etToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Token GitHub (ghp_...)"
+            android:importantForAutofill="no"
+            android:inputType="textPassword" />
+
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Pesan commit"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:text="Upload dari HP" />
+
+        <CheckBox
+            android:id="@+id/cbStrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Buang folder terluar di dalam zip" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/pick_video" />
+            android:layout_marginTop="8dp"
+            android:text="Pilih file ZIP" />
 
         <TextView
+            android:id="@+id/tvZip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/strength" />
-
-        <SeekBar
-            android:id="@+id/seekStrength"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="9"
-            android:progress="5" />
+            android:layout_marginTop="4dp"
+            android:text="Belum ada ZIP dipilih" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnStart"
+            android:id="@+id/btnUpload"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:enabled="false"
-            android:text="@string/start" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnCancel"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/cancel"
-            android:visibility="gone" />
+            android:text="Upload ke GitHub" />
 
         <ProgressBar
             android:id="@+id/progress"
@@ -71,25 +91,10 @@
             android:visibility="gone" />
 
         <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" />
-
-        <VideoView
-            android:id="@+id/videoView"
-            android:layout_width="match_parent"
-            android:layout_height="260dp"
-            android:layout_marginTop="12dp"
-            android:visibility="gone" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnShare"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:id="@+id/tvLog"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="@string/share"
-            android:visibility="gone" />
+            android:textIsSelectable="true" />
     </LinearLayout>
 </ScrollView>

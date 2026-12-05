@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VideoStabilizer"
+rootProject.name = "ZipUploader"
 include(":app")

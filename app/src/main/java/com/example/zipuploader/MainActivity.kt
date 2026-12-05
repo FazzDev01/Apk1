@@ -151,7 +151,7 @@ class MainActivity : AppCompatActivity() {
                 JSONObject().put("path", path).put("mode", "100644").put("type", "blob")
                     .put("sha", JSONObject(r.second).getString("sha"))
             )
-            setProgress(n * 90 / files.size)
+            updateProgress(n * 90 / files.size)
         }
         log("Semua file terkirim, membuat commit…")
 
@@ -173,7 +173,7 @@ class MainActivity : AppCompatActivity() {
         val u = call("PATCH", "$api/git/refs/heads/$branch", token, JSONObject().put("sha", newSha))
         if (u.first != 200) throw Exception("Gagal update branch (${u.first}): ${short(u.second)}")
 
-        setProgress(100)
+        updateProgress(100)
         log("SELESAI. ${files.size} file masuk ke https://github.com/$repo (branch $branch).\nCek tab Actions untuk build.")
     }
 
@@ -246,7 +246,7 @@ class MainActivity : AppCompatActivity() {
         runOnUiThread { tvLog.append(text + "\n") }
     }
 
-    private fun setProgress(p: Int) {
+    private fun updateProgress(p: Int) {
         runOnUiThread { progress.progress = p }
     }
 
