@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Video Stabilizer</string>
+    <string name="pick_video">Pilih video</string>
+    <string name="start">Stabilkan</string>
+    <string name="cancel">Batal</string>
+    <string name="share">Bagikan</string>
+    <string name="strength">Kekuatan stabilisasi</string>
+    <string name="no_video">Belum ada video dipilih</string>
+</resources>
